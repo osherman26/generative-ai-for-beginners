@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Data Marketplace</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">DataMarket <span class="logo-ai">AI</span></span>
+    </div>
+    <nav>
+      <a href="#" class="nav-link active">Browse</a>
+      <a href="#" class="nav-link">My Datasets</a>
+      <a href="#" class="nav-link">Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <h1>Find the right data, powered by AI</h1>
+  <p class="hero-sub">Semantic search across premium datasets — describe what you need in plain English.</p>
+
+  <div class="search-bar">
+    <input
+      id="search-input"
+      type="text"
+      placeholder='Try: "stock price data for quantitative trading" or "customer churn prediction"'
+      autocomplete="off"
+    />
+    <button id="search-btn" class="btn-primary">Search</button>
+  </div>
+
+  <div class="search-mode">
+    <label class="toggle-label">
+      <input type="checkbox" id="semantic-toggle" checked />
+      <span class="toggle-slider"></span>
+      AI Semantic Search
+    </label>
+    <span id="search-mode-badge" class="badge badge-ai">AI</span>
+  </div>
+</section>
+
+<!-- ── Recommend Banner ───────────────────────────────────────────────── -->
+<div class="recommend-banner" id="recommend-banner" style="display:none">
+  <div class="recommend-inner">
+    <div class="recommend-header">
+      <span class="recommend-icon">🤖</span>
+      <strong>AI Recommendation</strong>
+      <button class="dismiss-btn" id="dismiss-recommend">✕</button>
+    </div>
+    <p id="recommend-text" class="recommend-text"></p>
+  </div>
+</div>
+
+<!-- ── Main layout ────────────────────────────────────────────────────── -->
+<main>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <h3>Categories</h3>
+      <ul id="category-list" class="category-list"></ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Max Price / month</h3>
+      <input type="range" id="price-range" min="0" max="600" step="50" value="600" />
+      <div class="price-label">Up to $<span id="price-display">600</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Sort by</h3>
+      <select id="sort-select" class="select-input">
+        <option value="rating">Rating</option>
+        <option value="downloads">Downloads</option>
+        <option value="price_per_month">Price</option>
+        <option value="last_updated">Last Updated</option>
+      </select>
+    </div>
+
+    <button id="apply-filters" class="btn-secondary" style="width:100%">Apply Filters</button>
+  </aside>
+
+  <!-- Dataset grid -->
+  <section class="content">
+    <div class="results-header">
+      <span id="results-count" class="results-count"></span>
+      <span id="search-badge" class="badge" style="display:none"></span>
+    </div>
+    <div id="dataset-grid" class="dataset-grid"></div>
+    <div id="pagination" class="pagination"></div>
+  </section>
+</main>
+
+<!-- ── Dataset Detail Modal ───────────────────────────────────────────── -->
+<div id="modal-overlay" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ── Loading spinner ────────────────────────────────────────────────── -->
+<div id="loading" class="loading-overlay" style="display:none">
+  <div class="spinner"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
